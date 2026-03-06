@@ -28,4 +28,4 @@ Vous n'êtes à priori pas censé modifier autre chose que le fichier [ififo.c](
 
 3. Assurez vous du bon fonctionnement de votre code via `make test`, et vérifiez la bonne gestion de la mémoire de votre code via `valgrind`.
 
-> NB: nous réutiliserons potentiellement ce module de file d'entiers dans un prochain TP.
+> NB: nous réutiliserons ce module de file d'entiers dans le TP 9.
