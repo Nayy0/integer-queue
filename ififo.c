@@ -1,5 +1,5 @@
 /* ajouter les librairies necessaires */
-
+#include <stdlib.h>
 #include "ififo.h" /* pour funct_t */
 
 struct ififo_node_s{
@@ -17,8 +17,8 @@ struct ififo_s* ififo_new(){
   return res;
 }
 
-struct ififo_is_empty(struct ififo_s *f){
-  return res->first==NULL;
+int ififo_is_empty(struct ififo_s *f){
+  return f->first==NULL;
 }
 
 int ififo_enqueue(struct ififo_s *f, int val){
@@ -39,7 +39,7 @@ int ififo_dequeue(struct ififo_s *f, int * res){
   if(res!=NULL){
   *res=f->first->value;
   }
-  node_to_free=f->first
+  struct ififo_s *node_to_free=f->first;
   if(f->first==f->last){
     f->first=NULL;
     f->last=NULL;
@@ -58,9 +58,10 @@ int ififo_head(const struct ififo_s *f){
 }
 
 int ififo_del(struct ififo_s *f){
+  int *val;
   if (f->first!=NULL){
     while(f->first!=NULL)
-      ififo_dequeue(f,int *val);
+      ififo_dequeue(f,val);
   }
   free(f);
   return 1;
