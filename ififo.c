@@ -66,4 +66,16 @@ int ififo_del(struct ififo_s *f){
   free(f);
   return 1;
 }
+
+int ififo_apply(struct ififo_s *f, func_t *fn){
+  if(f->first==NULL)
+    return 0;
+  *(fn)(f->fist->value);
+  struct ififo_node_s current_node=f->first;
+  while(current_node->next!=NULL){
+    *(fn)(current_node->value);
+    current_node=current_node->next;
+  }
+}
+
 /* coder les differentes fonctions de ififo.h */
