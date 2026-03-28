@@ -30,16 +30,17 @@ int ififo_enqueue(struct ififo_s *f, int val){
     f->first=node;
   }
   f->last=node;
-  return 1;
+  return 0;
 }
 
 int ififo_dequeue(struct ififo_s *f, int * res){
+  struct ififo_node_s *node_to_free;
   if(f->first==NULL)
     return 0;
   if(res!=NULL){
   *res=f->first->value;
   }
-  struct ififo_s *node_to_free=f->first;
+  node_to_free=f->first;
   if(f->first==f->last){
     f->first=NULL;
     f->last=NULL;
@@ -47,35 +48,33 @@ int ififo_dequeue(struct ififo_s *f, int * res){
     f->first=f->first->next;
   }
   free(node_to_free);
-  return 1;
+  return 0;
 }
 
 int ififo_head(const struct ififo_s *f){
   if(f->first==NULL)
-    return NULL;
+    return 0;
   return f->first->value;
   
 }
 
 int ififo_del(struct ififo_s *f){
-  int *val;
+  int *val=malloc(sizeof(int));
   if (f->first!=NULL){
     while(f->first!=NULL)
       ififo_dequeue(f,val);
   }
   free(f);
-  return 1;
+  return 0;
 }
 
 int ififo_apply(struct ififo_s *f, func_t *fn){
-  if(f->first==NULL)
-    return 0;
-  *(fn)(f->fist->value);
-  struct ififo_node_s current_node=f->first;
-  while(current_node->next!=NULL){
-    *(fn)(current_node->value);
+  struct ififo_node_s *current_node=f->first;
+  while(current_node!=NULL){
+    (*fn)(current_node->value);
     current_node=current_node->next;
   }
+  return 0;
 }
 
 /* coder les differentes fonctions de ififo.h */
