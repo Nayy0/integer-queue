@@ -1,31 +1,62 @@
-# Structures autoréférentes: files d'entiers
+# Integer Queue (FIFO)
 
-On se propose d'implementer des files d'entiers, structures de données
-de type FIFO (*first in, first out*) dans laquelle les premiers éléments ajoutés sont les premiers
-éléments à être enlevés (vous avez étudié cela en ASD).
+## Project
 
-Notre implémentation se base sur une liste chaînée de nœuds.
-Chaque nœud contient une valeur entière. De plus :
+This project is an implementation of an integer queue in C, following the
+FIFO principle (*first in, first out*): the first values pushed into the
+queue are the first ones to come out.
 
-* le premier nœud de la file pointe sur le second,
-* le second pointe sur le 3e
-* etc.
+The queue is implemented as a singly linked list of nodes, each node
+holding one integer value. The queue structure itself keeps a reference to
+both the first and the last node of the list, so that new values can be
+added at the back of the queue without having to walk through the whole
+list each time.
 
-Une file est elle-même une structure qui mémorise principalement une
-référence vers le 1er nœud.
-Afin de permettre d'enfiler une nouvelle valeur en fin de file sans
-avoir à parcourir la liste chainée, la structure mémorise également
-une référence vers le dernier nœud.
+```c
+struct ififo_node_s {
+    int value;                  /* value stored in the node */
+    struct ififo_node_s *next;  /* next node, NULL if this is the last one */
+};
 
-L'objectif principal de ce TP est de code le fichier [ififo.c](ififo.c).
-Les fonctions attendues sont décrites dans le fichier d'entête [ififo.h](ififo.h).
+struct ififo_s {
+    struct ififo_node_s *first; /* front of the queue */
+    struct ififo_node_s *last;  /* back of the queue */
+};
+```
 
-Vous n'êtes à priori pas censé modifier autre chose que le fichier [ififo.c](ififo.c) en terme de code C.
+## Features
 
-1. Avant toute chose, écrivez un makefile qui permet de compiler de manière séparée le programme [test_ififo.c](test_ififo.c). Ajoutez une cible `test` qui compile si besoin ce programme (via une dépendance), l'exécute, et compare sa sortie au fichier attendu ([sortie.txt](sortie.txt)).
+The public API is defined in `ififo.h` and implemented in `ififo.c`:
 
-2. Codez les différentes fonctions sur les files.
+- **`ififo_new`** — allocates and initializes a new, empty queue. Returns a
+  pointer to the queue, or `NULL` if the allocation failed.
+- **`ififo_is_empty`** — checks whether a queue is empty.
+- **`ififo_enqueue`** — adds a new integer value at the back of the queue.
+- **`ififo_dequeue`** — removes the element at the front of the queue,
+  optionally storing its value at a given address.
+- **`ififo_head`** — returns the value at the front of the queue, without
+  removing it or modifying the queue.
+- **`ififo_apply`** — applies a given function to the value of every node
+  in the queue, in order, from the first to the last element.
+- **`ififo_del`** — frees all memory associated with a queue, including
+  every remaining node.
 
-3. Assurez vous du bon fonctionnement de votre code via `make test`, et vérifiez la bonne gestion de la mémoire de votre code via `valgrind`.
+## Build and test
 
-> NB: nous réutiliserons ce module de file d'entiers dans le TP 9.
+```sh
+make        # builds the project
+make test   # builds test_ififo, runs it, and compares its output to sortie.txt
+```
+
+Memory management can be checked with `valgrind`:
+
+```sh
+valgrind --leak-check=full ./test_ififo
+```
+
+## Context
+
+This project was completed as part of a lab assignment (TP) in the
+computer science curriculum at Université de Lille. The queue module
+implemented here is reused in a later assignment (TP 9) of the same
+course.
