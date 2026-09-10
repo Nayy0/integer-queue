@@ -23,6 +23,7 @@ int ififo_is_empty(struct ififo_s *f){
 
 int ififo_enqueue(struct ififo_s *f, int val){
   struct ififo_node_s* node=malloc(sizeof(struct ififo_node_s));
+  node->next=NULL;
   node->value=val;
   if(f->last!=NULL)
     f->last->next=node;
