@@ -15,3 +15,7 @@ ififo.o:ififo.c ififo.h
 
 test_ififo.o:test_ififo.c
 	gcc $(CFLAGS) $<
+
+clean:
+	-rm *.o
+	-rm test_ififo
